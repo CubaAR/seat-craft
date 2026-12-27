@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Coverage & tests
+coverage/
+playwright-report/
+test-results/
+
+# Local tooling & AI workspace files
+AGENTS.md
+.cursor/
+.antigravity/
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
