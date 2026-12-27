@@ -1,0 +1,25 @@
+{
+  "name": "@seatcraft/shared",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./enums": "./src/enums/index.js",
+    "./events": "./src/events/index.js",
+    "./schemas": "./src/schemas/index.js",
+    "./errorCodes": "./src/errorCodes.js"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@seatcraft/config": "workspace:*",
+    "eslint": "^9.22.0"
+  }
+}
