@@ -1,4 +1,8 @@
 import { env } from "./config/env.js";
+import {
+  startHoldExpiryJob,
+  stopHoldExpiryJob,
+} from "./jobs/holdExpiry.job.js";
 import { startJobs } from "./jobs/index.js";
 import { connectMongo, disconnectMongo } from "./lib/db.js";
 import { logger } from "./lib/logger.js";
@@ -9,15 +13,10 @@ let isShuttingDown = false;
 async function bootstrapWorker() {
   logger.info({ env: env.NODE_ENV }, "Starting SeatCraft worker process");
 
-  void connectMongo().catch((err) => {
-    logger.error({ err }, "Worker initial MongoDB connection failed");
-  });
-
-  void connectRedis().catch((err) => {
-    logger.error({ err }, "Worker initial Redis connection failed");
-  });
+  await Promise.all([connectMongo(), connectRedis()]);
 
   const jobs = await startJobs();
+  await startHoldExpiryJob();
   logger.info("SeatCraft worker process running");
 
   const shutdown = async (signal) => {
@@ -32,6 +31,7 @@ async function bootstrapWorker() {
     forceTimer.unref();
 
     try {
+      await stopHoldExpiryJob();
       await jobs.stop();
       await Promise.allSettled([disconnectMongo(), disconnectRedis()]);
       logger.info("Worker shutdown complete");

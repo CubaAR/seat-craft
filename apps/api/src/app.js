@@ -7,6 +7,7 @@ import { httpLoggerMiddleware } from "./middleware/httpLogger.js";
 import { notFoundMiddleware } from "./middleware/notFound.js";
 import { requestIdMiddleware } from "./middleware/requestId.js";
 import { healthRouter } from "./modules/health/health.routes.js";
+import { holdRoutes } from "./modules/holds/hold.routes.js";
 
 export function createApp() {
   const app = express();
@@ -25,6 +26,7 @@ export function createApp() {
   app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 
   app.use("/api/v1", healthRouter);
+  app.use("/api/v1/holds", holdRoutes);
 
   app.use(notFoundMiddleware);
   app.use(errorHandlerMiddleware);
