@@ -9,6 +9,7 @@
     "start": "node src/server.js",
     "start:worker": "node src/worker.js",
     "seed": "node src/scripts/seed.js",
+    "test:holds-load": "node src/scripts/load-test-holds.js",
     "lint": "eslint .",
     "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
   },
